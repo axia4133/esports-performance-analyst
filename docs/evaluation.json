@@ -1,0 +1,94 @@
+{
+  "mode": "local",
+  "cases": 10,
+  "route_accuracy": 1.0,
+  "retrieval_recall": 0.8333333333333334,
+  "model": {
+    "split": {
+      "train": 1440,
+      "validation": 480,
+      "test": 480,
+      "validation_start": "2025-06-30",
+      "test_start": "2025-08-29"
+    },
+    "chosen_C": 0.1,
+    "validation_log_loss": {
+      "0.01": 0.4662,
+      "0.1": 0.4619,
+      "1.0": 0.463,
+      "10.0": 0.4632
+    },
+    "model": {
+      "roc_auc": 0.8377,
+      "brier": 0.1664,
+      "accuracy": 0.7458,
+      "log_loss": 0.499
+    },
+    "baseline": {
+      "roc_auc": 0.5,
+      "brier": 0.2505,
+      "accuracy": 0.4792,
+      "log_loss": 0.6941
+    },
+    "train_win_rate": 0.5097,
+    "features": [
+      "gold_diff15",
+      "xp_diff15",
+      "cs_diff15",
+      "team_kill_diff15",
+      "objective_diff15"
+    ]
+  },
+  "results": [
+    {
+      "question": "Compare my wins and losses",
+      "route_pass": true,
+      "retrieval_pass": null
+    },
+    {
+      "question": "What is the chance of winning my latest match?",
+      "route_pass": true,
+      "retrieval_pass": null
+    },
+    {
+      "question": "Give me a player profile",
+      "route_pass": true,
+      "retrieval_pass": null
+    },
+    {
+      "question": "How can I improve farming and wave management?",
+      "route_pass": true,
+      "retrieval_pass": true
+    },
+    {
+      "question": "How should I prepare vision and ward safely?",
+      "route_pass": true,
+      "retrieval_pass": true
+    },
+    {
+      "question": "What should I do about objective preparation?",
+      "route_pass": true,
+      "retrieval_pass": true
+    },
+    {
+      "question": "What is the win probability model?",
+      "route_pass": true,
+      "retrieval_pass": true
+    },
+    {
+      "question": "How should I play from behind?",
+      "route_pass": true,
+      "retrieval_pass": false
+    },
+    {
+      "question": "Explain sample size and uncertainty",
+      "route_pass": true,
+      "retrieval_pass": true
+    },
+    {
+      "question": "quasar astrophysics",
+      "route_pass": true,
+      "retrieval_pass": null
+    }
+  ]
+}
