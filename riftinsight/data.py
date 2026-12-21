@@ -5,6 +5,7 @@ import random
 import sqlite3
 from datetime import date, timedelta
 from pathlib import Path
+from contextlib import contextmanager
 
 FEATURES = ('gold_diff15', 'xp_diff15', 'cs_diff15', 'team_kill_diff15', 'objective_diff15')
 FIELDS = ('match_id','player','played_on','role',*FEATURES,'win')
@@ -26,10 +27,15 @@ def generate(seed=42, days=300):
             yield (f'm{day:03d}-{i}',player,(date(2025,1,1)+timedelta(days=day)).isoformat(),
                    ROLES[i%5],gold,xp,cs,kills,objectives,win)
 
+@contextmanager
 def connect(path):
     db = sqlite3.connect(path)
     db.row_factory = sqlite3.Row
-    return db
+    try:
+        with db:
+            yield db
+    finally:
+        db.close()
 
 def init_db(path, source=None):
     path = Path(path)
