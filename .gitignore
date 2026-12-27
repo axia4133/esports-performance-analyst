@@ -5,3 +5,6 @@ __pycache__/
 .env
 artifacts/
 .DS_Store
+
+# Raw data is imported locally; do not redistribute source CSVs.
+*.csv

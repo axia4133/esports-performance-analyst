@@ -1,7 +1,7 @@
 # Experiments and production roadmap
 
 ## Real-world modeling
-Collect permissioned match snapshots with stable IDs, timestamps and patch metadata. Avoid duplicate team-side observations crossing splits. Compare per-role and per-patch slices; reserve a final future patch holdout. Compare calibration plots, bootstrapped confidence intervals with grouping by match, and stronger tree models. Track real Brier and AUC, class prevalence and feature drift, not simulated metrics.
+V2 imports historical Oracle’s Elixir data, keeps identifiable players, and uses one Blue-side snapshot per game. Next: obtain broader permissioned seasons, include patch metadata and use rolling-origin validation. Compare per-role and per-patch slices; reserve a final future patch holdout. Compare calibration plots, bootstrapped confidence intervals with grouping by match, and stronger tree models. Track real Brier and AUC, class prevalence and feature drift across seasons; audit excluded games by league.
 
 ## Retrieval
 The eight manually authored coaching notes are not current patch documentation. Expand with licensed sources and metadata, then use a human-authored held-out query set. Compare TF-IDF, dense, and hybrid retrieval using Recall@k and MRR. Measure latency and cost. Keep the test set frozen after choosing retrieval parameters.

@@ -3,40 +3,113 @@
   "cases": 10,
   "route_accuracy": 1.0,
   "retrieval_recall": 0.8333333333333334,
-  "model": {
-    "split": {
-      "train": 1440,
-      "validation": 480,
-      "test": 480,
-      "validation_start": "2025-06-30",
-      "test_start": "2025-08-29"
+  "source": "Oracle's Elixir historical esports",
+  "import_report": {
+    "input_rows": 120024,
+    "input_games": 10002,
+    "excluded_games": {
+      "incomplete_telemetry": 193,
+      "invalid_minute15_team_features": 13
     },
-    "chosen_C": 0.1,
+    "excluded_games_by_league": {
+      "DCup": 9,
+      "LPL": 139,
+      "LEC": 1,
+      "VCS": 1,
+      "WSCI": 24,
+      "DCGI": 32
+    },
+    "skipped_player_rows": {
+      "missing_player_identity": 1930
+    },
+    "source_file": "2026_LoL_esports_match_data_from_OraclesElixir.csv",
+    "sha256": "a406a1d267e9ca9a5470bb2774bfbee1108f972eb3b20469e16d8df0cde91816",
+    "games": 9796,
+    "player_observations": 96030,
+    "players": 2456,
+    "date_start": "2026-01-08",
+    "date_end": "2026-12-20",
+    "distinct_dates": 309,
+    "games_by_league": {
+      "AC": 19,
+      "AL": 365,
+      "AM": 63,
+      "CBLOL": 299,
+      "CCWS": 40,
+      "CD": 258,
+      "CT": 3,
+      "DCGI": 39,
+      "EBL": 213,
+      "EM": 524,
+      "EWC": 232,
+      "FST": 45,
+      "HC": 201,
+      "HLL": 275,
+      "HM": 174,
+      "HW": 103,
+      "KeSPA Cup": 61,
+      "LAS": 576,
+      "LCK": 502,
+      "LCKC": 491,
+      "LCP": 301,
+      "LCS": 283,
+      "LEC": 382,
+      "LES": 208,
+      "LFL": 275,
+      "LIT": 280,
+      "LJL": 363,
+      "LPL": 536,
+      "LPLOL": 162,
+      "LRN": 176,
+      "LRS": 187,
+      "MSI": 71,
+      "NACL": 281,
+      "NL": 149,
+      "NLC": 210,
+      "PCS": 86,
+      "PRM": 322,
+      "RL": 211,
+      "ROL": 261,
+      "TCL": 219,
+      "VCS": 155,
+      "WLDs": 110,
+      "WSCI": 85
+    }
+  },
+  "model": {
+    "unit": "one Blue-side outcome per game",
+    "split": {
+      "train": 6277,
+      "validation": 2564,
+      "test": 955,
+      "validation_start": "2026-07-21",
+      "test_start": "2026-09-21"
+    },
+    "chosen_C": 10.0,
     "validation_log_loss": {
-      "0.01": 0.4662,
-      "0.1": 0.4619,
-      "1.0": 0.463,
-      "10.0": 0.4632
+      "0.01": 0.49435906,
+      "0.1": 0.49215787,
+      "1.0": 0.49193203,
+      "10.0": 0.49191392
     },
     "model": {
-      "roc_auc": 0.8377,
-      "brier": 0.1664,
-      "accuracy": 0.7458,
-      "log_loss": 0.499
+      "roc_auc": 0.8378,
+      "brier": 0.1638,
+      "accuracy": 0.7466,
+      "log_loss": 0.4902
     },
     "baseline": {
       "roc_auc": 0.5,
-      "brier": 0.2505,
-      "accuracy": 0.4792,
-      "log_loss": 0.6941
+      "brier": 0.2485,
+      "accuracy": 0.5393,
+      "log_loss": 0.6901
     },
-    "train_win_rate": 0.5097,
+    "train_win_rate": 0.5327,
     "features": [
-      "gold_diff15",
-      "xp_diff15",
-      "cs_diff15",
-      "team_kill_diff15",
-      "objective_diff15"
+      "team_gold_diff15",
+      "team_xp_diff15",
+      "team_cs_diff15",
+      "team_kill_diff15"
     ]
   },
   "results": [

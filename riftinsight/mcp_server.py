@@ -8,12 +8,12 @@ from .agent import Analyst
 server=FastMCP('RiftInsight')
 @lru_cache(maxsize=1)
 def analyst():
-    path=os.getenv('RIFT_DB','artifacts/matches.sqlite')
+    path=data.db_path()
     data.init_db(path)
     return Analyst(path,WinModel(path))
 @server.tool()
 def player_profile(player:str)->dict:
-    """Aggregate player match history."""
+    """Aggregate history by exact player name or stable player ID."""
     return analyst().call('profile',player)
 @server.tool()
 def compare_outcomes(player:str)->dict:
@@ -21,7 +21,7 @@ def compare_outcomes(player:str)->dict:
     return analyst().call('compare',player)
 @server.tool()
 def predict_latest(player:str)->dict:
-    """Estimate latest recorded match outcome using minute-15 features."""
+    """Estimate the selected player’s team win probability using minute-15 team features."""
     return analyst().call('predict',player)
 @server.tool()
 def retrieve_guidance(question:str)->dict:
